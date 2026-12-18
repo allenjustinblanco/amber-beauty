@@ -19,12 +19,32 @@ export const site = {
   instagram: '', // PLACEHOLDER — e.g. 'https://instagram.com/amberbeauty'
   location: '', // PLACEHOLDER — city / service area
 
-  // PLACEHOLDER — replace with real client count, review score and a verbatim client quote before launch
+  // PLACEHOLDER — replace with real client count, review score and verbatim client quotes before launch
   heroProof: {
     rating: '5.0',
     stat: '140+ bridal & event bookings',
-    quote: 'Twelve hours of tears, flash and dancing — and my skin still looked like skin.',
-    attribution: 'Claire M., autumn bride',
+    reviews: [
+      {
+        quote: 'Twelve hours of tears, flash and dancing — and my skin still looked like skin.',
+        attribution: 'Claire M.',
+        context: 'October bride',
+      },
+      {
+        quote: 'I rarely wear makeup and was nervous about feeling overdone. She nailed it on the very first trial.',
+        attribution: 'Hannah R.',
+        context: 'Bridal trial & wedding day',
+      },
+      {
+        quote: 'Held up under hot studio strobes for six hours straight with zero flashback and barely a touch-up.',
+        attribution: 'Priya K.',
+        context: 'Editorial campaign shoot',
+      },
+      {
+        quote: 'Three people asked what skincare I was using before they even realized it was makeup.',
+        attribution: 'Natalie T.',
+        context: 'Black-tie gala',
+      },
+    ],
   },
 } as const;
 

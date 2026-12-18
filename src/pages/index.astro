@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import BaseLayout from '../components/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
+import HeroReviews from '../components/HeroReviews.astro';
 import { site, withBase } from '../config/site';
 import { services } from '../data/services';
 import avatar1Src from '../assets/images/portfolio-1.jpg';
@@ -44,31 +45,13 @@ const heroAvatars = await Promise.all(
         <a href={withBase('/portfolio/')} class="link-arrow">See the work</a>
       </div>
 
-      {/* PLACEHOLDER — replace site.heroProof in src/config/site.ts with a real client quote & stats */}
-      <figure class="hero-proof hero-fade">
-        <div class="hero-avatars" aria-hidden="true">
-          {heroAvatars.map((avatar) => (
-            <img
-              src={avatar.src}
-              width={48}
-              height={48}
-              alt=""
-              loading="eager"
-              decoding="async"
-            />
-          ))}
-        </div>
-        <div class="hero-proof-body">
-          <p class="hero-rating">
-            <span class="hero-stars" aria-label={`Rated ${site.heroProof.rating} out of 5`}>
-              ★★★★★
-            </span>
-            <span>{site.heroProof.rating} · {site.heroProof.stat}</span>
-          </p>
-          <blockquote>“{site.heroProof.quote}”</blockquote>
-          <figcaption>{site.heroProof.attribution}</figcaption>
-        </div>
-      </figure>
+      {/* PLACEHOLDER — replace site.heroProof in src/config/site.ts with real client quotes & stats */}
+      <HeroReviews
+        rating={site.heroProof.rating}
+        stat={site.heroProof.stat}
+        reviews={site.heroProof.reviews}
+        avatars={heroAvatars}
+      />
     </div>
   </section>
 
