@@ -502,6 +502,31 @@ select {
   font-size: 0.9375rem;
 }
 
+/* Desktop nav CTA: outline at top of page, fills cleanly once scrolled */
+.site-header:not(.is-scrolled) .header-cta {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(22, 19, 17, 0.45);
+}
+
+.site-header:not(.is-scrolled) .header-cta:hover {
+  background: var(--color-black);
+  color: var(--color-ivory);
+  border-color: var(--color-black);
+}
+
+.site-header--dark:not(.is-scrolled) .header-cta {
+  background: transparent;
+  color: var(--text-on-dark);
+  border-color: rgba(243, 238, 230, 0.55);
+}
+
+.site-header--dark:not(.is-scrolled) .header-cta:hover {
+  background: var(--color-gold);
+  color: var(--color-black);
+  border-color: var(--color-gold);
+}
+
 /* ---------- Mobile menu (React island) ---------- */
 .menu-button {
   display: inline-flex;
