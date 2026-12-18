@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import BaseLayout from '../components/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
-import HeroReviews from '../components/HeroReviews.astro';
+import HeroReviewCarousel from '../react/HeroReviewCarousel';
 import BlurText from '../components/BlurText.astro';
 import PortfolioLightbox from '../react/PortfolioLightbox';
 import { site, withBase } from '../config/site';
@@ -111,7 +111,8 @@ const recentLightboxItems = await Promise.all(
       </div>
 
       {/* PLACEHOLDER — replace site.heroProof in src/config/site.ts with real client quotes & stats */}
-      <HeroReviews
+      <HeroReviewCarousel
+        client:load
         rating={site.heroProof.rating}
         stat={site.heroProof.stat}
         reviews={site.heroProof.reviews}
