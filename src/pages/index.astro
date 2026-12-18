@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../components/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import HeroReviews from '../components/HeroReviews.astro';
+import BlurText from '../components/BlurText.astro';
 import { site, withBase } from '../config/site';
 import { services } from '../data/services';
 import avatar1Src from '../assets/images/portfolio-1.jpg';
@@ -31,7 +32,12 @@ const heroAvatars = await Promise.all(
     />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content container">
-      <h1 id="hero-title" class="hero-fade">Look like yourself, never a mask.</h1>
+      <BlurText
+        as="h1"
+        id="hero-title"
+        text="Look like yourself, never a mask."
+        trigger="init"
+      />
 
       <p class="lede hero-fade">
         No heavy foundation, flash glare or mid-evening creasing. Bridal, event and editorial makeup
@@ -168,7 +174,12 @@ const heroAvatars = await Promise.all(
         />
       </div>
       <div class="reveal reveal--delay">
-        <h2 class="approach-quote">Great makeup should disappear into the person wearing it.</h2>
+        <BlurText
+          as="h2"
+          class="approach-quote"
+          text="Great makeup should disappear into the person wearing it."
+          trigger="scroll"
+        />
         <dl class="principles reveal-stagger">
           <div>
             <dt>Consult first</dt>

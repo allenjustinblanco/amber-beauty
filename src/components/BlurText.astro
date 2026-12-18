@@ -1,0 +1,28 @@
+---
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'p';
+  trigger?: 'init' | 'scroll';
+  id?: string;
+  class?: string;
+}
+
+const {
+  text,
+  as: Tag = 'h1',
+  trigger = 'init',
+  id,
+  class: className = '',
+} = Astro.props;
+
+const words = text.trim().split(/\s+/);
+const modeClass = trigger === 'scroll' ? 'blur-text blur-text--scroll reveal' : 'blur-text blur-text--init';
+---
+
+<Tag id={id} class={`${modeClass}${className ? ` ${className}` : ''}`} aria-label={text}>
+  {words.map((word, i) => (
+    <span class="blur-word" style={`--word-index: ${i};`} aria-hidden="true">
+      {word}{i < words.length - 1 ? '\u00A0' : ''}
+    </span>
+  ))}
+</Tag>

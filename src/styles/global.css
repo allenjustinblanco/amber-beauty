@@ -1056,6 +1056,75 @@ select {
   }
 }
 
+/* ---------- Blur Text (soft-focus editorial reveal) ---------- */
+.blur-word {
+  display: inline-block;
+}
+
+.js .blur-text--init .blur-word {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.45rem);
+  animation: blur-word-in 0.85s var(--ease-out) forwards;
+  animation-delay: calc(var(--word-index, 0) * 65ms);
+}
+
+@keyframes blur-word-in {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.js .blur-text--scroll.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .blur-text--scroll .blur-word {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(0.4rem);
+  transition:
+    opacity 0.78s var(--ease-out),
+    filter 0.78s var(--ease-out),
+    transform 0.78s var(--ease-out);
+  transition-delay: calc(var(--word-index, 0) * 55ms);
+}
+
+.js .blur-text--scroll.is-visible .blur-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* ---------- Subtle Champagne Spotlight (Services cards) ---------- */
+.spotlight-card {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      26rem circle at var(--spot-x, 50%) var(--spot-y, 35%),
+      rgba(185, 138, 78, 0.11),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out);
+  }
+
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
 /* ---------- Scroll reveal ---------- */
 .js .reveal {
   opacity: 0;
@@ -2428,9 +2497,12 @@ select {
   .js .init-fade,
   .js .hero-fade,
   .js .hero-media img,
+  .js .blur-text--init .blur-word,
+  .js .blur-text--scroll .blur-word,
   .js .reveal,
   .js .reveal-stagger > * {
     opacity: 1;
+    filter: none;
     transform: none;
     animation: none;
     transition: opacity 0.15s ease-out;
