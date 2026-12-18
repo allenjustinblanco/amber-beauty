@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { site, withBase } from '../config/site';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found.">
+  <section class="section">
+    <div class="container container--narrow">
+      <header class="page-header">
+        <h1 class="display init-fade">This page doesn't exist</h1>
+        <p class="lede init-fade">
+          The page you were looking for isn't here — it may have moved or never existed. Let's get you
+          back on track.
+        </p>
+      </header>
+      <div class="section-cta init-fade" style="--init-delay: 180ms;">
+        <a href={withBase('/')} class="btn btn--primary">Back to home</a>
+        <a href={withBase('/booking/#calendar')} class="btn btn--ghost" data-booking-trigger>Book an appointment</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

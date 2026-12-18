@@ -1,0 +1,111 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import FloatingCta from './FloatingCta.astro';
+import BookingModal from '../react/BookingModal';
+import { site, withBase } from '../config/site';
+import { services } from '../data/services';
+import ebGaramondUrl from '../assets/fonts/eb-garamond-var.woff2?url';
+import montserratUrl from '../assets/fonts/montserrat-var.woff2?url';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  darkHeader?: boolean;
+}
+
+const { title, description = site.description, darkHeader = false } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : site.name;
+const bookingServices = services.map(({ slug, name, price, duration, summary }) => ({
+  slug,
+  name,
+  price,
+  duration,
+  summary,
+}));
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <ClientRouter />
+
+    <link rel="preload" href={ebGaramondUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header dark={darkHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingCta />
+    <BookingModal client:load bookingUrl={site.bookingUrl} services={bookingServices} />
+    {/* Hidden static form so Netlify detects fallback booking submissions */}
+    <form name="booking" method="POST" data-netlify="true" hidden>
+      <input type="text" name="service" />
+      <input type="text" name="date" />
+      <input type="text" name="time" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="notes"></textarea>
+    </form>
+    <script>
+      let revealObserver: IntersectionObserver | null = null;
+
+      function initScrollReveals() {
+        revealObserver?.disconnect();
+        revealObserver = null;
+
+        const targets = document.querySelectorAll<HTMLElement>('.reveal, .reveal-stagger');
+        if (!targets.length) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver?.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+        );
+
+        targets.forEach((el) => {
+          if (!el.classList.contains('is-visible')) {
+            revealObserver?.observe(el);
+          }
+        });
+      }
+
+      document.addEventListener('astro:before-swap', (event) => {
+        revealObserver?.disconnect();
+        revealObserver = null;
+        document.documentElement.classList.remove('no-scroll');
+        const swapEvent = event as Event & { newDocument?: Document };
+        swapEvent.newDocument?.documentElement.classList.replace('no-js', 'js');
+      });
+
+      document.addEventListener('astro:page-load', initScrollReveals);
+    </script>
+  </body>
+</html>

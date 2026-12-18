@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Photo from '../components/Photo.astro';
+import { site, withBase } from '../config/site';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Services"
+  description="Bridal, event, photoshoot and lesson makeup services — pricing, durations and what's included."
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Makeup, tailored to the occasion"
+    lede="Every booking starts with a conversation about the day, the dress and the light you'll be seen in. Prices below are starting points — final quotes depend on the brief."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2 reveal-stagger">
+        {services.map((s) => (
+          <article class="card card--media" id={s.slug}>
+            <Photo
+              src={s.image}
+              alt={s.imageAlt}
+              ratio="4 / 3"
+              position={s.imagePosition}
+              class="card-media"
+            />
+            <div class="card-body">
+              <h3>{s.name}</h3>
+              <p>{s.summary}</p>
+              <p>{s.description}</p>
+              <ul>
+                {s.includes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              {/* PLACEHOLDER — confirm real pricing with the client before launch */}
+              <p class="price">{s.price}</p>
+              <p style="color: var(--text-muted); font-size: var(--step--1);">
+                Typical session: {s.duration}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-cta reveal">
+        <p>
+          Not sure which service fits? <a href={withBase('/contact/')} class="link-arrow">Send a message</a>
+          or <a href={withBase('/booking/#calendar')} class="link-arrow" data-booking-trigger>book a consultation</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt dark-section">
+    <div class="container cta-section reveal">
+      <h2 class="display">Ready when you are</h2>
+      <p>
+        Choose a time that works for you — bridal dates are reserved first, so early enquiries are welcome.
+      </p>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+    </div>
+  </section>
+</BaseLayout>

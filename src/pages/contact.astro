@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Photo from '../components/Photo.astro';
+import ContactForm from '../react/ContactForm';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Enquiries about bridal, event, photoshoot and lesson makeup."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Say hello"
+    lede="Tell me about your occasion, your date and your vision. I'll get back to you as soon as I can."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <Photo
+          src="/images/service-lessons.jpg"
+          alt="Curated luxury makeup brushes, neutral eyeshadow palette and serum bottle on warm travertine stone"
+          ratio="4 / 5"
+        />
+      </div>
+      <div class="reveal reveal--delay">
+        <ContactForm client:load email={site.email} />
+
+        {/* Hidden static form — ensures Netlify detects the form even though the
+            visible form is a client-rendered React island. */}
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+          <input type="text" name="name" />
+          <input type="email" name="email" />
+          <input type="text" name="website" />
+          <textarea name="message"></textarea>
+        </form>
+
+        <div class="section-cta reveal">
+          <p>
+            Prefer email? {/* PLACEHOLDER — confirm the real address before launch. */}
+            <a href={`mailto:${site.email}`} class="link-arrow">{site.email}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

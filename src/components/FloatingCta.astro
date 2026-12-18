@@ -1,0 +1,63 @@
+---
+import { withBase } from '../config/site';
+---
+
+<a
+  href={withBase('/booking/#calendar')}
+  class="btn floating-cta"
+  data-booking-trigger
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <span>Book an appointment</span>
+  <svg
+    class="floating-cta-icon"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</a>
+
+<script>
+  let floatingCtaAbort: AbortController | null = null;
+
+  function initFloatingCta() {
+    floatingCtaAbort?.abort();
+    const cta = document.querySelector<HTMLAnchorElement>('.floating-cta');
+    if (!cta) return;
+
+    floatingCtaAbort = new AbortController();
+    const threshold = 320;
+    let ticking = false;
+
+    const update = () => {
+      const visible = window.scrollY > threshold;
+      cta.classList.toggle('is-visible', visible);
+      cta.setAttribute('aria-hidden', String(!visible));
+      cta.tabIndex = visible ? 0 : -1;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true, signal: floatingCtaAbort.signal });
+  }
+
+  document.addEventListener('astro:page-load', initFloatingCta);
+</script>

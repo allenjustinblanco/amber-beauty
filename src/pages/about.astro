@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Photo from '../components/Photo.astro';
+import { site, withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="About"
+  description="The approach and philosophy behind Amber Beauty makeup artistry."
+>
+  <PageHeader
+    eyebrow="About"
+    title="Behind the brush"
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <Photo src="/images/about-portrait.jpg" alt="Portrait of the makeup artist" ratio="3 / 4" />
+      </div>
+      <div class="split-content reveal reveal--delay">
+        {/* TODO(client): Replace with the artist's real bio — experience, training, city. */}
+        <p>
+          I believe great makeup should disappear into the person wearing it — enhancing what's already
+          there, never masking it.
+        </p>
+        <p>
+          My work sits between timeless and modern: clean skin, considered colour, and finishes that hold
+          up from the first look to the last dance. Every face is different, and so is every brief — which
+          is why nothing here is one-size-fits-all.
+        </p>
+        <p>
+          <a href={withBase('/contact/')} class="link-arrow">Get in touch</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container steps-grid">
+      <div class="steps-intro reveal">
+        <h2>The approach</h2>
+      </div>
+      <dl class="principles reveal-stagger" style="margin-top: 0;">
+        <div>
+          <dt>Consult first</dt>
+          <dd>
+            Every booking starts with a conversation: the venue, the dress, the light, the mood. Bridal
+            clients get a full trial before the day itself, so nothing is a surprise.
+          </dd>
+        </div>
+        <div>
+          <dt>Tailored, never templated</dt>
+          <dd>
+            Looks are built around the individual: skin tone, features, and what they actually want to wear.
+            I'd rather you feel like yourself, only rested and lifted.
+          </dd>
+        </div>
+        <div>
+          <dt>Built to last</dt>
+          <dd>
+            Long days, tears, dancing: the look has to survive all of it. Products and techniques are
+            chosen for longevity, and touch-up plans are part of every booking.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="container cta-section reveal">
+      <h2 class="display">Let's talk about your day</h2>
+      <p>
+        {/* PLACEHOLDER — location/service area comes from site.ts */}
+        {site.location ? `Serving ${site.location} and beyond.` : 'Available for travel — ask about destination work.'}
+      </p>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+    </div>
+  </section>
+</BaseLayout>

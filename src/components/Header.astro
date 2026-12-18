@@ -1,0 +1,57 @@
+---
+import MobileMenu from '../react/MobileMenu';
+import { nav, site, withBase } from '../config/site';
+
+interface Props {
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
+const pathname = new URL(Astro.url.pathname, 'http://localhost').pathname.replace(/\/$/, '') || '/';
+---
+
+<header class={`site-header${dark ? ' site-header--dark on-dark' : ''}`}>
+  <div class="container header-inner">
+    <a href={withBase('/')} class="wordmark">
+      Amber<span class="wordmark-sub"> Beauty</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      {
+        nav.map((item) => {
+          const itemPath = item.href.replace(/\/$/, '') || '/';
+          return (
+            <a href={item.href} aria-current={itemPath === pathname ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary header-cta" data-booking-trigger>
+        Book an appointment
+      </a>
+      <MobileMenu
+        client:load
+        nav={nav.map((n) => ({ ...n }))}
+        currentPath={pathname}
+        bookingUrl={site.bookingUrl}
+        email={site.email}
+      />
+    </div>
+  </div>
+</header>
+
+<script>
+  function syncHeaderScroll() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  document.addEventListener('astro:page-load', syncHeaderScroll);
+</script>

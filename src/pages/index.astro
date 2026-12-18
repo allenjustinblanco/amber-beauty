@@ -1,0 +1,278 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../components/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import { site, withBase } from '../config/site';
+import { services } from '../data/services';
+import avatar1Src from '../assets/images/portfolio-1.jpg';
+import avatar2Src from '../assets/images/portfolio-2.jpg';
+import avatar3Src from '../assets/images/portfolio-4.jpg';
+
+const bridal = services.find((s) => s.slug === 'bridal')!;
+const others = services.filter((s) => s.slug !== 'bridal');
+const heroAvatars = await Promise.all(
+  [avatar1Src, avatar2Src, avatar3Src].map((src) =>
+    getImage({ src, width: 96, height: 96, format: 'webp', quality: 75 })
+  )
+);
+---
+
+<BaseLayout description={site.description} darkHeader>
+  <!-- 1. Opening: the photo carries it, words sit in its dark left side -->
+  <section class="hero dark-section on-dark" aria-labelledby="hero-title">
+    <Photo
+      src="/images/hero.jpg"
+      mobileSrc="/images/hero-mobile.jpg"
+      alt="Makeup artist sweeping warm champagne highlight onto a bride's cheekbone in golden window light"
+      ratio="auto"
+      class="hero-media"
+      eager
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content container">
+      <h1 id="hero-title" class="hero-fade">Look like yourself, never a mask.</h1>
+
+      <p class="lede hero-fade">
+        No heavy foundation, flash glare or mid-evening creasing. Bridal, event and editorial makeup
+        tested in a full trial before the day, built to last 12+ hours.
+      </p>
+
+      <div class="hero-actions hero-fade">
+        <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>
+          Book an appointment
+        </a>
+        <a href={withBase('/portfolio/')} class="link-arrow">See the work</a>
+      </div>
+
+      {/* PLACEHOLDER — replace site.heroProof in src/config/site.ts with a real client quote & stats */}
+      <figure class="hero-proof hero-fade">
+        <div class="hero-avatars" aria-hidden="true">
+          {heroAvatars.map((avatar) => (
+            <img
+              src={avatar.src}
+              width={48}
+              height={48}
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
+          ))}
+        </div>
+        <div class="hero-proof-body">
+          <p class="hero-rating">
+            <span class="hero-stars" aria-label={`Rated ${site.heroProof.rating} out of 5`}>
+              ★★★★★
+            </span>
+            <span>{site.heroProof.rating} · {site.heroProof.stat}</span>
+          </p>
+          <blockquote>“{site.heroProof.quote}”</blockquote>
+          <figcaption>{site.heroProof.attribution}</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Bridal, the main offer, with its terms -->
+  <section class="section" id="services">
+    <div class="container feature-grid">
+      <div class="reveal">
+        <Photo
+          src={bridal.image}
+          alt={bridal.imageAlt}
+          ratio="4 / 5"
+          position="66% 40%"
+          class="feature-photo"
+        />
+      </div>
+      <div class="feature-body reveal reveal--delay">
+        <h2>Bridal, with a full trial first</h2>
+        <p>{bridal.description}</p>
+        <ul class="includes" aria-label="Every bridal booking includes">
+          {bridal.includes.map((item) => <li>{item}</li>)}
+        </ul>
+        {/* PLACEHOLDER — price and duration come from src/data/services.ts */}
+        <dl class="terms">
+          <div>
+            <dt>Typical session</dt>
+            <dd>{bridal.duration}</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd>{bridal.price}</dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-booking-service="bridal">
+            Book a bridal trial
+          </a>
+          <a href={withBase('/services/#bridal')} class="link-arrow">Bridal details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Other services as a price list -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2 class="h1">Events, shoots and lessons</h2>
+          <p class="lede">Prices are starting points. Final quotes depend on the brief.</p>
+        </div>
+        <a href={withBase('/services/')} class="link-arrow">All services</a>
+      </div>
+      <ul class="service-rows reveal-stagger">
+        {
+          others.map((s) => (
+            <li>
+              <a href={withBase(`/services/#${s.slug}`)} class="service-row">
+                <Photo src={s.image} alt="" ratio="1 / 1" position={s.imagePosition} />
+                <div class="service-row-text">
+                  <h3>{s.name}</h3>
+                  <p class="service-row-summary">{s.summary}</p>
+                </div>
+                <p class="service-row-terms">
+                  <span class="price">{s.price}</span>
+                  <span>{s.duration}</span>
+                </p>
+                <span class="service-row-go" aria-hidden="true">Details</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Recent work, on dark so the photographs lead -->
+  <section class="section dark-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="h1">Recent work</h2>
+        <a href={withBase('/portfolio/')} class="link-arrow">See the full portfolio</a>
+      </div>
+      <div class="mosaic reveal-stagger">
+        <figure class="mosaic-a">
+          <Photo src="/images/portfolio-1.jpg" alt="Bride with a veil and soft, luminous makeup by a window" ratio="auto" position="center 30%" />
+          <figcaption>Bridal</figcaption>
+        </figure>
+        <figure class="mosaic-b">
+          <Photo src="/images/portfolio-3.jpg" alt="Evening makeup with bronze eyes at a candlelit dinner" ratio="auto" position="center 30%" />
+          <figcaption>Evening</figcaption>
+        </figure>
+        <figure class="mosaic-c">
+          <Photo src="/images/portfolio-2.jpg" alt="Editorial beauty portrait with glowing skin on a warm backdrop" ratio="auto" position="center 35%" />
+          <figcaption>Editorial</figcaption>
+        </figure>
+        <figure class="mosaic-d">
+          <Photo src="/images/portfolio-5.jpg" alt="Studio beauty portrait with dewy skin and sleek hair" ratio="auto" position="center 35%" />
+          <figcaption>Studio</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Approach -->
+  <section class="section">
+    <div class="container approach-grid">
+      <div class="reveal">
+        <Photo
+          src="/images/about-portrait.jpg"
+          alt="The makeup artist in a brown blazer, holding a brush in her studio"
+          ratio="3 / 4"
+          position="center 30%"
+          class="approach-photo"
+        />
+      </div>
+      <div class="reveal reveal--delay">
+        <h2 class="approach-quote">Great makeup should disappear into the person wearing it.</h2>
+        <dl class="principles reveal-stagger">
+          <div>
+            <dt>Consult first</dt>
+            <dd>
+              Every booking starts with a conversation about the venue, the dress, the light and the mood.
+            </dd>
+          </div>
+          <div>
+            <dt>Tailored, never templated</dt>
+            <dd>Looks are built around your skin, your features and what you actually want to wear.</dd>
+          </div>
+          <div>
+            <dt>Built to last</dt>
+            <dd>
+              Products and techniques are chosen to survive long days, tears and dancing. Touch-up plans
+              are part of every booking.
+            </dd>
+          </div>
+        </dl>
+        <p><a href={withBase('/about/')} class="link-arrow">More about my approach</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How booking works -->
+  <section class="section section-alt">
+    <div class="container steps-grid">
+      <div class="steps-intro reveal">
+        <h2>How booking works</h2>
+        <p class="lede">Bridal dates are reserved in the order they're confirmed.</p>
+        <p>
+          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>
+            Open the booking calendar
+          </a>
+        </p>
+      </div>
+      <ol class="steps reveal-stagger">
+        <li>
+          <h3>Choose a time</h3>
+          <p>Pick a service, a date and a time in the booking calendar. You get an email confirmation.</p>
+        </li>
+        <li>
+          <h3>Secure the date</h3>
+          <p>A deposit confirms your booking and is deducted from the final total.</p>
+        </li>
+        <li>
+          <h3>The day itself</h3>
+          <p>
+            Arrive with a clean, moisturised face. Bring photos of looks you like, or we design it together
+            at the trial.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Where it happens -->
+  <section class="section">
+    <div class="container studio-grid">
+      <div class="studio-text reveal">
+        <h2>At the studio or where you get ready</h2>
+        <p>
+          Sessions run at the studio or on location, at your home, hotel or venue.
+          {site.location ? ` Serving ${site.location} and beyond.` : ' Available for travel, so ask about destination work.'}
+        </p>
+        <p><a href={withBase('/contact/')} class="link-arrow">Ask about your date</a></p>
+      </div>
+      <div class="reveal reveal--delay">
+        <Photo
+          src="/images/booking-studio.jpg"
+          alt="Sunlit makeup studio with an arched mirror, stone vanity and fresh flowers"
+          ratio="3 / 2"
+          class="studio-photo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Close -->
+  <section class="section dark-section">
+    <div class="container cta-section reveal">
+      <h2>Tell me about your date</h2>
+      <p>Choose a time online, or send a message first if you'd like to talk it through.</p>
+      <div class="actions">
+        <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+        <a href={withBase('/contact/')} class="btn btn--ghost">Send a message</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
