@@ -14,9 +14,15 @@ interface Props {
   title?: string;
   description?: string;
   darkHeader?: boolean;
+  showFloatingCta?: boolean;
 }
 
-const { title, description = site.description, darkHeader = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  darkHeader = false,
+  showFloatingCta = true,
+} = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : site.name;
 const bookingServices = services.map(({ slug, name, price, duration, summary }) => ({
   slug,
@@ -51,7 +57,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
       <slot />
     </main>
     <Footer />
-    <FloatingCta />
+    {showFloatingCta && <FloatingCta />}
     <BookingModal client:load bookingUrl={site.bookingUrl} services={bookingServices} />
     {/* Hidden static form so Netlify detects fallback booking submissions */}
     <form name="booking" method="POST" data-netlify="true" hidden>
@@ -60,6 +66,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
       <input type="text" name="time" />
       <input type="text" name="name" />
       <input type="email" name="email" />
+      <input type="tel" name="phone" />
       <textarea name="notes"></textarea>
     </form>
     <script>

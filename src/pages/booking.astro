@@ -1,23 +1,26 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Photo from '../components/Photo.astro';
-import BookingEmbed from '../react/BookingEmbed';
-import { site } from '../config/site';
-import { services } from '../data/services';
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Photo from "../components/Photo.astro";
+import BookingEmbed from "../react/BookingEmbed";
+import { site } from "../config/site";
+import { services } from "../data/services";
 
-const bookingServices = services.map(({ slug, name, price, duration, summary }) => ({
-  slug,
-  name,
-  price,
-  duration,
-  summary,
-}));
+const bookingServices = services.map(
+  ({ slug, name, price, duration, summary }) => ({
+    slug,
+    name,
+    price,
+    duration,
+    summary,
+  }),
+);
 ---
 
 <BaseLayout
   title="Booking"
   description="Book a makeup appointment — choose a time online and secure your date with a deposit."
+  showFloatingCta={false}
 >
   <PageHeader
     eyebrow="Booking"
@@ -25,11 +28,37 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
     lede="Choose a time below, then secure your booking with a deposit. You'll receive a confirmation by email."
   />
 
+  <section class="section section-alt" id="calendar">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2 class="display">Pick your slot</h2>
+          <p class="lede">
+            Choose a service, date and time right here — you'll receive an
+            email confirmation straight away.
+          </p>
+        </div>
+      </div>
+      <div
+        class="reveal spotlight-card"
+        style="margin-top: var(--space-m); border-radius: var(--radius);"
+      >
+        <BookingEmbed
+          client:load
+          bookingUrl={site.bookingUrl}
+          services={bookingServices}
+        />
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container steps-grid">
       <div class="steps-intro reveal">
         <h2>Three steps</h2>
-        <p class="lede">Bridal dates are reserved in the order they're confirmed.</p>
+        <p class="lede">
+          Bridal dates are reserved in the order they're confirmed.
+        </p>
       </div>
       <ol class="steps reveal-stagger">
         <li>
@@ -39,38 +68,22 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
         <li>
           <h3>Secure the date</h3>
           <p>
-            A deposit confirms your booking and is deducted from the final total. Details are sent with your
-            confirmation.
+            A deposit confirms your booking and is deducted from the final
+            total. Details are sent with your confirmation.
           </p>
         </li>
         <li>
           <h3>The day itself</h3>
           <p>
-            Arrive with a clean, moisturised face. Bring photos of the look you want, or we design it
-            together at the trial.
+            Arrive with a clean, moisturised face. Bring photos of the look you
+            want, or we design it together at the trial.
           </p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section section-alt" id="calendar">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2 class="display">Pick your slot</h2>
-          <p class="lede">
-            Choose a service, a date and a time right here — you'll receive an email confirmation straight away.
-          </p>
-        </div>
-      </div>
-      <div class="reveal spotlight-card" style="margin-top: var(--space-m); border-radius: var(--radius);">
-        <BookingEmbed client:load bookingUrl={site.bookingUrl} services={bookingServices} />
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section section-alt">
     <div class="container split">
       <div class="reveal">
         <Photo
@@ -82,12 +95,20 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
       <div class="split-content reveal reveal--delay">
         <h2 class="display">Secure your booking</h2>
         <p>
-          A deposit holds your date and is deducted from the final balance. If you need to reschedule, give
-          as much notice as you can — policies differ by service and are confirmed at booking.
+          A deposit holds your date and is deducted from the final balance. If
+          you need to reschedule, give as much notice as you can — policies
+          differ by service and are confirmed at booking.
         </p>
         <p class="section-cta">
           {/* TODO(client): Replace the Stripe placeholder URL in src/config/site.ts before launch. */}
-          <a href={site.depositUrl} class="btn btn--ghost" target="_blank" rel="noopener">Pay a deposit</a>
+          <a
+            href={site.depositUrl}
+            class="btn btn--ghost"
+            target="_blank"
+            rel="noopener"
+          >
+            Pay a deposit
+          </a>
         </p>
       </div>
     </div>
