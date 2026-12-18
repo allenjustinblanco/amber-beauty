@@ -1,8 +1,84 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../components/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Photo from '../components/Photo.astro';
-import { site, withBase } from '../config/site';
+import PortfolioLightbox from '../react/PortfolioLightbox';
+import { withBase } from '../config/site';
+import p1 from '../assets/images/portfolio-1.jpg';
+import p2 from '../assets/images/portfolio-2.jpg';
+import p3 from '../assets/images/portfolio-3.jpg';
+import p4 from '../assets/images/portfolio-4.jpg';
+import p5 from '../assets/images/portfolio-5.jpg';
+import p6 from '../assets/images/portfolio-6.jpg';
+
+const gallery = [
+  {
+    src: '/images/portfolio-1.jpg',
+    asset: p1,
+    alt: 'Bridal makeup look with soft luminous skin and veil in natural window light',
+    category: 'Bridal',
+    caption: 'Soft-focus bridal skin & champagne sheen',
+    ratio: '4 / 5',
+  },
+  {
+    src: '/images/portfolio-2.jpg',
+    asset: p2,
+    alt: 'Editorial beauty portrait with glowing skin on a warm neutral backdrop',
+    category: 'Editorial',
+    caption: 'Warm editorial glow for print & campaign',
+    ratio: '3 / 4',
+  },
+  {
+    src: '/images/portfolio-3.jpg',
+    asset: p3,
+    alt: 'Evening event makeup with softly smoked bronze eyes',
+    category: 'Evening',
+    caption: 'Candlelit bronze & satin rose lip',
+    ratio: '5 / 6',
+  },
+  {
+    src: '/images/portfolio-4.jpg',
+    asset: p4,
+    alt: 'Bridal trial session side profile showing clean sculpted finish',
+    category: 'Bridal Trial',
+    caption: 'Clean sculpted finish built for daylight',
+    ratio: '3 / 4',
+  },
+  {
+    src: '/images/portfolio-5.jpg',
+    asset: p5,
+    alt: 'Studio beauty portrait with dewy skin and sleek hair',
+    category: 'Studio',
+    caption: 'Flash-tested dewy complexion',
+    ratio: '4 / 5',
+  },
+  {
+    src: '/images/portfolio-6.jpg',
+    asset: p6,
+    alt: 'Special occasion makeup in warm golden and amber tones',
+    category: 'Occasion',
+    caption: 'Golden-hour warmth & feathered brows',
+    ratio: '4 / 5',
+  },
+];
+
+const lightboxItems = await Promise.all(
+  gallery.map(async (item) => {
+    const hiRes = await getImage({
+      src: item.asset,
+      width: 1400,
+      format: 'webp',
+      quality: 90,
+    });
+    return {
+      src: hiRes.src,
+      alt: item.alt,
+      category: item.category,
+      caption: item.caption,
+    };
+  })
+);
 ---
 
 <BaseLayout
@@ -12,18 +88,33 @@ import { site, withBase } from '../config/site';
   <PageHeader
     eyebrow="Portfolio"
     title="Selected work"
-    lede="An evolving collection of bridal mornings, editorial shoots and evening looks. Full client galleries are available on request."
+    lede="An evolving collection of bridal mornings, editorial shoots and evening looks. Select any photograph to view closer."
   />
 
   <section class="section">
     <div class="container">
-      <div class="grid grid--3 reveal-stagger">
-        <Photo src="/images/portfolio-1.jpg" alt="Bridal makeup look, soft glam" ratio="4 / 5" />
-        <Photo src="/images/portfolio-2.jpg" alt="Editorial beauty shoot" ratio="4 / 5" />
-        <Photo src="/images/portfolio-3.jpg" alt="Evening event makeup" ratio="4 / 5" />
-        <Photo src="/images/portfolio-4.jpg" alt="Bridal trial session, side profile" ratio="4 / 5" />
-        <Photo src="/images/portfolio-5.jpg" alt="Photoshoot beauty look, studio light" ratio="4 / 5" />
-        <Photo src="/images/portfolio-6.jpg" alt="Special occasion makeup, warm tones" ratio="4 / 5" />
+      <div class="portfolio-masonry reveal-stagger">
+        {gallery.map((item, i) => (
+          <button
+            type="button"
+            class="portfolio-tile"
+            data-lightbox-index={i}
+            aria-label={`View ${item.category}: ${item.caption}`}
+          >
+            <Photo
+              src={item.src}
+              alt={item.alt}
+              ratio={item.ratio}
+              position="center 28%"
+              class="portfolio-tile-photo"
+              sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+            />
+            <span class="portfolio-tile-overlay" aria-hidden="true">
+              <span class="portfolio-tile-cat">{item.category}</span>
+              <span class="portfolio-tile-cap">{item.caption}</span>
+            </span>
+          </button>
+        ))}
       </div>
     </div>
   </section>
@@ -35,7 +126,11 @@ import { site, withBase } from '../config/site';
         Tell me about your day and I'll tell you honestly whether I'm the right fit — and if I'm not,
         I'll point you to someone who is.
       </p>
-      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-magnet>
+        Book an appointment
+      </a>
     </div>
   </section>
+
+  <PortfolioLightbox client:load items={lightboxItems} />
 </BaseLayout>

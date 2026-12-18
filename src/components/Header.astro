@@ -30,7 +30,7 @@ const pathname = new URL(Astro.url.pathname, 'http://localhost').pathname.replac
     </nav>
 
     <div class="header-actions">
-      <a href={withBase('/booking/#calendar')} class="btn btn--primary header-cta" data-booking-trigger>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary header-cta" data-booking-trigger data-magnet>
         Book an appointment
       </a>
       <MobileMenu

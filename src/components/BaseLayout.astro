@@ -64,6 +64,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
     </form>
     <script>
       let revealObserver: IntersectionObserver | null = null;
+      let magnetAbort: AbortController | null = null;
 
       function initScrollReveals() {
         revealObserver?.disconnect();
@@ -97,15 +98,58 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
         });
       }
 
+      function initMagneticButtons() {
+        magnetAbort?.abort();
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (prefersReduced || !finePointer) return;
+
+        const buttons = document.querySelectorAll<HTMLElement>('[data-magnet]');
+        if (!buttons.length) return;
+
+        magnetAbort = new AbortController();
+        const { signal } = magnetAbort;
+        const maxPull = 6;
+
+        buttons.forEach((btn) => {
+          btn.addEventListener(
+            'pointermove',
+            (event) => {
+              const rect = btn.getBoundingClientRect();
+              const relX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+              const relY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+              const pullX = Math.max(-maxPull, Math.min(maxPull, relX * maxPull));
+              const pullY = Math.max(-maxPull, Math.min(maxPull, relY * maxPull));
+              btn.style.setProperty('--mag-x', `${pullX.toFixed(2)}px`);
+              btn.style.setProperty('--mag-y', `${pullY.toFixed(2)}px`);
+            },
+            { passive: true, signal }
+          );
+
+          btn.addEventListener(
+            'pointerleave',
+            () => {
+              btn.style.setProperty('--mag-x', '0px');
+              btn.style.setProperty('--mag-y', '0px');
+            },
+            { passive: true, signal }
+          );
+        });
+      }
+
       document.addEventListener('astro:before-swap', (event) => {
         revealObserver?.disconnect();
         revealObserver = null;
+        magnetAbort?.abort();
         document.documentElement.classList.remove('no-scroll');
         const swapEvent = event as Event & { newDocument?: Document };
         swapEvent.newDocument?.documentElement.classList.replace('no-js', 'js');
       });
 
-      document.addEventListener('astro:page-load', initScrollReveals);
+      document.addEventListener('astro:page-load', () => {
+        initScrollReveals();
+        initMagneticButtons();
+      });
     </script>
   </body>
 </html>
