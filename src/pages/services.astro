@@ -62,39 +62,7 @@ import { services } from '../data/services';
       <p>
         Choose a time that works for you — bridal dates are reserved first, so early enquiries are welcome.
       </p>
-      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-magnet>Book an appointment</a>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  let spotlightAbort: AbortController | null = null;
-
-  function initSpotlightCards() {
-    spotlightAbort?.abort();
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-    const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
-    if (!cards.length) return;
-
-    spotlightAbort = new AbortController();
-    const { signal } = spotlightAbort;
-
-    cards.forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (event) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-          card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
-        },
-        { passive: true, signal }
-      );
-    });
-  }
-
-  document.addEventListener('astro:before-swap', () => {
-    spotlightAbort?.abort();
-  });
-  document.addEventListener('astro:page-load', initSpotlightCards);
-</script>

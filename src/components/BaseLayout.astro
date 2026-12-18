@@ -65,6 +65,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
     <script>
       let revealObserver: IntersectionObserver | null = null;
       let magnetAbort: AbortController | null = null;
+      let spotlightAbort: AbortController | null = null;
 
       function initScrollReveals() {
         revealObserver?.disconnect();
@@ -137,10 +138,34 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
         });
       }
 
+      function initSpotlightCards() {
+        spotlightAbort?.abort();
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
+        if (!cards.length) return;
+
+        spotlightAbort = new AbortController();
+        const { signal } = spotlightAbort;
+
+        cards.forEach((card) => {
+          card.addEventListener(
+            'pointermove',
+            (event) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+              card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+            },
+            { passive: true, signal }
+          );
+        });
+      }
+
       document.addEventListener('astro:before-swap', (event) => {
         revealObserver?.disconnect();
         revealObserver = null;
         magnetAbort?.abort();
+        spotlightAbort?.abort();
         document.documentElement.classList.remove('no-scroll');
         const swapEvent = event as Event & { newDocument?: Document };
         swapEvent.newDocument?.documentElement.classList.replace('no-js', 'js');
@@ -149,6 +174,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
       document.addEventListener('astro:page-load', () => {
         initScrollReveals();
         initMagneticButtons();
+        initSpotlightCards();
       });
     </script>
   </body>

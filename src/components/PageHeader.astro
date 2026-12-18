@@ -1,4 +1,6 @@
 ---
+import BlurText from './BlurText.astro';
+
 interface Props {
   /** Deprecated: labels above headings were removed in the redesign. */
   eyebrow?: string;
@@ -12,7 +14,7 @@ const { title, lede, dark = false } = Astro.props;
 
 <header class={`page-header${dark ? ' dark-section page-header--dark' : ''}`}>
   <div class="container">
-    <h1 class="display init-fade">{title}</h1>
-    {lede && <p class="lede init-fade" style="margin-top: var(--space-s);">{lede}</p>}
+    <BlurText as="h1" class="display" text={title} trigger="init" />
+    {lede && <p class="lede init-fade" style="margin-top: var(--space-s); --init-delay: 160ms;">{lede}</p>}
   </div>
 </header>

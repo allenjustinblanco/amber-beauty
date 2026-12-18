@@ -1353,6 +1353,34 @@ select {
   color: var(--text-on-dark);
 }
 
+.mosaic-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.mosaic-trigger .photo {
+  width: 100%;
+  height: 100%;
+}
+
+.mosaic-trigger .photo img {
+  transition: transform 0.75s var(--ease-out);
+}
+
+.mosaic-trigger:hover .photo img,
+.mosaic-trigger:focus-visible .photo img {
+  transform: scale(1.035);
+}
+
 /* ---------- Scroll reveal ---------- */
 .js .reveal {
   opacity: 0;

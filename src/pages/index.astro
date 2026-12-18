@@ -4,11 +4,14 @@ import BaseLayout from '../components/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import HeroReviews from '../components/HeroReviews.astro';
 import BlurText from '../components/BlurText.astro';
+import PortfolioLightbox from '../react/PortfolioLightbox';
 import { site, withBase } from '../config/site';
 import { services } from '../data/services';
 import avatar1Src from '../assets/images/portfolio-1.jpg';
 import avatar2Src from '../assets/images/portfolio-2.jpg';
 import avatar3Src from '../assets/images/portfolio-4.jpg';
+import mosaic3Src from '../assets/images/portfolio-3.jpg';
+import mosaic5Src from '../assets/images/portfolio-5.jpg';
 
 const bridal = services.find((s) => s.slug === 'bridal')!;
 const others = services.filter((s) => s.slug !== 'bridal');
@@ -16,6 +19,62 @@ const heroAvatars = await Promise.all(
   [avatar1Src, avatar2Src, avatar3Src].map((src) =>
     getImage({ src, width: 96, height: 96, format: 'webp', quality: 75 })
   )
+);
+
+const recentWork = [
+  {
+    slot: 'mosaic-a',
+    src: '/images/portfolio-1.jpg',
+    asset: avatar1Src,
+    alt: 'Bride with a veil and soft, luminous makeup by a window',
+    category: 'Bridal',
+    caption: 'Soft-focus bridal skin & champagne sheen',
+    position: 'center 30%',
+  },
+  {
+    slot: 'mosaic-b',
+    src: '/images/portfolio-3.jpg',
+    asset: mosaic3Src,
+    alt: 'Evening makeup with bronze eyes at a candlelit dinner',
+    category: 'Evening',
+    caption: 'Candlelit bronze & satin rose lip',
+    position: 'center 30%',
+  },
+  {
+    slot: 'mosaic-c',
+    src: '/images/portfolio-2.jpg',
+    asset: avatar2Src,
+    alt: 'Editorial beauty portrait with glowing skin on a warm backdrop',
+    category: 'Editorial',
+    caption: 'Warm editorial glow for print & campaign',
+    position: 'center 35%',
+  },
+  {
+    slot: 'mosaic-d',
+    src: '/images/portfolio-5.jpg',
+    asset: mosaic5Src,
+    alt: 'Studio beauty portrait with dewy skin and sleek hair',
+    category: 'Studio',
+    caption: 'Flash-tested dewy complexion',
+    position: 'center 35%',
+  },
+];
+
+const recentLightboxItems = await Promise.all(
+  recentWork.map(async (item) => {
+    const hiRes = await getImage({
+      src: item.asset,
+      width: 1400,
+      format: 'webp',
+      quality: 90,
+    });
+    return {
+      src: hiRes.src,
+      alt: item.alt,
+      category: item.category,
+      caption: item.caption,
+    };
+  })
 );
 ---
 
@@ -91,7 +150,7 @@ const heroAvatars = await Promise.all(
           </div>
         </dl>
         <div class="actions">
-          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-booking-service="bridal">
+          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-booking-service="bridal" data-magnet>
             Book a bridal trial
           </a>
           <a href={withBase('/services/#bridal')} class="link-arrow">Bridal details</a>
@@ -114,7 +173,7 @@ const heroAvatars = await Promise.all(
         {
           others.map((s) => (
             <li>
-              <a href={withBase(`/services/#${s.slug}`)} class="service-row">
+              <a href={withBase(`/services/#${s.slug}`)} class="service-row spotlight-card">
                 <Photo src={s.image} alt="" ratio="1 / 1" position={s.imagePosition} />
                 <div class="service-row-text">
                   <h3>{s.name}</h3>
@@ -141,22 +200,19 @@ const heroAvatars = await Promise.all(
         <a href={withBase('/portfolio/')} class="link-arrow">See the full portfolio</a>
       </div>
       <div class="mosaic reveal-stagger">
-        <figure class="mosaic-a">
-          <Photo src="/images/portfolio-1.jpg" alt="Bride with a veil and soft, luminous makeup by a window" ratio="auto" position="center 30%" />
-          <figcaption>Bridal</figcaption>
-        </figure>
-        <figure class="mosaic-b">
-          <Photo src="/images/portfolio-3.jpg" alt="Evening makeup with bronze eyes at a candlelit dinner" ratio="auto" position="center 30%" />
-          <figcaption>Evening</figcaption>
-        </figure>
-        <figure class="mosaic-c">
-          <Photo src="/images/portfolio-2.jpg" alt="Editorial beauty portrait with glowing skin on a warm backdrop" ratio="auto" position="center 35%" />
-          <figcaption>Editorial</figcaption>
-        </figure>
-        <figure class="mosaic-d">
-          <Photo src="/images/portfolio-5.jpg" alt="Studio beauty portrait with dewy skin and sleek hair" ratio="auto" position="center 35%" />
-          <figcaption>Studio</figcaption>
-        </figure>
+        {recentWork.map((item, i) => (
+          <figure class={item.slot}>
+            <button
+              type="button"
+              class="mosaic-trigger"
+              data-lightbox-index={i}
+              aria-label={`View ${item.category}: ${item.caption}`}
+            >
+              <Photo src={item.src} alt={item.alt} ratio="auto" position={item.position} />
+            </button>
+            <figcaption>{item.category}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
@@ -211,7 +267,7 @@ const heroAvatars = await Promise.all(
         <h2>How booking works</h2>
         <p class="lede">Bridal dates are reserved in the order they're confirmed.</p>
         <p>
-          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>
+          <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-magnet>
             Open the booking calendar
           </a>
         </p>
@@ -264,9 +320,11 @@ const heroAvatars = await Promise.all(
       <h2>Tell me about your date</h2>
       <p>Choose a time online, or send a message first if you'd like to talk it through.</p>
       <div class="actions">
-        <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+        <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-magnet>Book an appointment</a>
         <a href={withBase('/contact/')} class="btn btn--ghost">Send a message</a>
       </div>
     </div>
   </section>
+
+  <PortfolioLightbox client:load items={recentLightboxItems} />
 </BaseLayout>

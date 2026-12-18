@@ -64,7 +64,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
           </p>
         </div>
       </div>
-      <div class="reveal" style="margin-top: var(--space-m);">
+      <div class="reveal spotlight-card" style="margin-top: var(--space-m); border-radius: var(--radius);">
         <BookingEmbed client:load bookingUrl={site.bookingUrl} services={bookingServices} />
       </div>
     </div>

@@ -164,7 +164,7 @@ export default function ContactForm({ email }: Props) {
         </div>
       )}
 
-      <button type="submit" className="btn btn--primary" disabled={status === 'submitting'}>
+      <button type="submit" className="btn btn--primary" data-magnet disabled={status === 'submitting'}>
         {status === 'submitting' ? 'Sending…' : 'Send message'}
       </button>
     </form>

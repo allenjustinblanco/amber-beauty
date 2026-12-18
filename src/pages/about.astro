@@ -75,7 +75,7 @@ import { site, withBase } from '../config/site';
         {/* PLACEHOLDER — location/service area comes from site.ts */}
         {site.location ? `Serving ${site.location} and beyond.` : 'Available for travel — ask about destination work.'}
       </p>
-      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger>Book an appointment</a>
+      <a href={withBase('/booking/#calendar')} class="btn btn--primary" data-booking-trigger data-magnet>Book an appointment</a>
     </div>
   </section>
 </BaseLayout>
