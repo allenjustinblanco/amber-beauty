@@ -53,9 +53,9 @@ const desktopMobileWebp =
   asset && mobileAsset
     ? await getImage({
         src: asset,
-        widths: [1024, 1440, 1920],
+        widths: [1280, 1920, 2560],
         format: 'webp',
-        quality: 80,
+        quality: 92,
       })
     : undefined;
 
@@ -63,9 +63,9 @@ const mobileOnlyWebp =
   asset && mobileAsset
     ? await getImage({
         src: mobileAsset,
-        widths: [480, 768, 1024],
+        widths: [480, 768, 1080],
         format: 'webp',
-        quality: 80,
+        quality: 88,
       })
     : undefined;
 
