@@ -58,7 +58,7 @@ const bookingServices = services.map(({ slug, name, price, duration, summary }) 
     </main>
     <Footer />
     {showFloatingCta && <FloatingCta />}
-    <BookingModal client:load bookingUrl={site.bookingUrl} services={bookingServices} />
+    <BookingModal client:idle bookingUrl={site.bookingUrl} services={bookingServices} />
     {/* Hidden static form so Netlify detects fallback booking submissions */}
     <form name="booking" method="POST" data-netlify="true" hidden>
       <input type="text" name="service" />

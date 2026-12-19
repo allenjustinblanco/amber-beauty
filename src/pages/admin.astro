@@ -1,0 +1,28 @@
+---
+import CrmApp from '../react/crm/CrmApp';
+import { site, withBase } from '../config/site';
+import ebGaramondUrl from '../assets/fonts/eb-garamond-var.woff2?url';
+import montserratUrl from '../assets/fonts/montserrat-var.woff2?url';
+import '../styles/global.css';
+import '../styles/crm.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio CRM — {site.name}</title>
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={ebGaramondUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="crm-body">
+    <CrmApp
+      client:load
+      homeHref={withBase('/')}
+      bookingHref={withBase('/booking/')}
+    />
+  </body>
+</html>

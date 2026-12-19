@@ -30,6 +30,8 @@ const recentWork = [
     category: 'Bridal',
     caption: 'Soft-focus bridal skin & champagne sheen',
     position: 'center 30%',
+    widths: [400, 680, 960],
+    sizes: '(max-width: 48rem) 92vw, 48vw',
   },
   {
     slot: 'mosaic-b',
@@ -39,6 +41,8 @@ const recentWork = [
     category: 'Evening',
     caption: 'Candlelit bronze & satin rose lip',
     position: 'center 30%',
+    widths: [320, 560, 800],
+    sizes: '(max-width: 48rem) 92vw, 36vw',
   },
   {
     slot: 'mosaic-c',
@@ -48,6 +52,8 @@ const recentWork = [
     category: 'Editorial',
     caption: 'Warm editorial glow for print & campaign',
     position: 'center 35%',
+    widths: [240, 420, 640],
+    sizes: '(max-width: 48rem) 46vw, 26vw',
   },
   {
     slot: 'mosaic-d',
@@ -57,6 +63,8 @@ const recentWork = [
     category: 'Studio',
     caption: 'Flash-tested dewy complexion',
     position: 'center 35%',
+    widths: [240, 420, 640],
+    sizes: '(max-width: 48rem) 46vw, 26vw',
   },
 ];
 
@@ -112,7 +120,7 @@ const recentLightboxItems = await Promise.all(
 
       {/* PLACEHOLDER — replace site.heroProof in src/config/site.ts with real client quotes & stats */}
       <HeroReviewCarousel
-        client:load
+        client:idle
         rating={site.heroProof.rating}
         stat={site.heroProof.stat}
         reviews={site.heroProof.reviews}
@@ -175,7 +183,14 @@ const recentLightboxItems = await Promise.all(
           others.map((s) => (
             <li>
               <a href={withBase(`/services/#${s.slug}`)} class="service-row spotlight-card">
-                <Photo src={s.image} alt="" ratio="1 / 1" position={s.imagePosition} />
+                <Photo
+                  src={s.image}
+                  alt=""
+                  ratio="1 / 1"
+                  position={s.imagePosition}
+                  widths={[220, 420]}
+                  sizes="(max-width: 48rem) 160px, 220px"
+                />
                 <div class="service-row-text">
                   <h3>{s.name}</h3>
                   <p class="service-row-summary">{s.summary}</p>
@@ -209,7 +224,14 @@ const recentLightboxItems = await Promise.all(
               data-lightbox-index={i}
               aria-label={`View ${item.category}: ${item.caption}`}
             >
-              <Photo src={item.src} alt={item.alt} ratio="auto" position={item.position} />
+              <Photo
+                src={item.src}
+                alt={item.alt}
+                ratio="auto"
+                position={item.position}
+                widths={item.widths}
+                sizes={item.sizes}
+              />
             </button>
             <figcaption>{item.category}</figcaption>
           </figure>
@@ -327,5 +349,5 @@ const recentLightboxItems = await Promise.all(
     </div>
   </section>
 
-  <PortfolioLightbox client:load items={recentLightboxItems} />
+  <PortfolioLightbox client:idle items={recentLightboxItems} />
 </BaseLayout>
