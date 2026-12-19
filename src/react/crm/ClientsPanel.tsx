@@ -33,6 +33,7 @@ export function ClientsPanel({
   const [query, setQuery] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('ALL');
   const [selectedId, setSelectedId] = useState<string>(clients[0]?.id ?? '');
+  const [mobileShowDetail, setMobileShowDetail] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
 
   const [newName, setNewName] = useState('');
@@ -242,7 +243,7 @@ export function ClientsPanel({
         </form>
       )}
 
-      <div className="crm-clients-layout">
+      <div className={`crm-clients-layout${mobileShowDetail ? ' is-detail-open' : ''}`}>
         <div className="crm-client-list">
           {filtered.length === 0 ? (
             <p className="crm-empty">No clients match your search.</p>
@@ -255,7 +256,10 @@ export function ClientsPanel({
                   key={client.id}
                   type="button"
                   className={`crm-client-row${active ? ' is-active' : ''}`}
-                  onClick={() => setSelectedId(client.id)}
+                  onClick={() => {
+                    setSelectedId(client.id);
+                    setMobileShowDetail(true);
+                  }}
                 >
                   <div>
                     <strong className="crm-client-name">{client.name}</strong>
@@ -280,6 +284,13 @@ export function ClientsPanel({
 
         {activeClient && (
           <div className="crm-client-detail crm-card">
+            <button
+              type="button"
+              className="crm-mobile-back"
+              onClick={() => setMobileShowDetail(false)}
+            >
+              <Icon name="arrow-left" /> All clients
+            </button>
             <div className="crm-detail-head">
               <div>
                 <h3 className="crm-detail-name">{activeClient.name}</h3>

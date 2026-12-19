@@ -24,13 +24,18 @@ import { IntegrationsPanel } from './IntegrationsPanel';
 import AdminGate from './AdminGate';
 import { Icon, KpiCard, STATUS_LABELS, STATUS_OPTIONS, StatusBadge } from './ui';
 
-const NAV_ITEMS: ReadonlyArray<{ id: CrmTab; label: string; icon: 'overview' | 'calendar' | 'clients' | 'payments' | 'services' | 'integrations' }> = [
-  { id: 'overview', label: 'Overview', icon: 'overview' },
-  { id: 'appointments', label: 'Appointments', icon: 'calendar' },
-  { id: 'clients', label: 'Clients', icon: 'clients' },
-  { id: 'payments', label: 'Payments', icon: 'payments' },
-  { id: 'services', label: 'Services', icon: 'services' },
-  { id: 'integrations', label: 'Integrations', icon: 'integrations' },
+const NAV_ITEMS: ReadonlyArray<{
+  id: CrmTab;
+  label: string;
+  shortLabel: string;
+  icon: 'overview' | 'calendar' | 'clients' | 'payments' | 'services' | 'integrations';
+}> = [
+  { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: 'overview' },
+  { id: 'appointments', label: 'Appointments', shortLabel: 'Bookings', icon: 'calendar' },
+  { id: 'clients', label: 'Clients', shortLabel: 'Clients', icon: 'clients' },
+  { id: 'payments', label: 'Payments', shortLabel: 'Pay', icon: 'payments' },
+  { id: 'services', label: 'Services', shortLabel: 'Services', icon: 'services' },
+  { id: 'integrations', label: 'Integrations', shortLabel: 'Apps', icon: 'integrations' },
 ];
 
 type Props = {
@@ -408,9 +413,27 @@ function CrmWorkspace({
   return (
     <div className="crm-shell">
       <aside className="crm-sidebar">
-        <div className="crm-brand">
-          <span className="crm-brand-mark">Amber Beauty</span>
-          <span className="crm-brand-sub">Studio CRM</span>
+        <div className="crm-brand-row">
+          <div className="crm-brand">
+            <span className="crm-brand-mark">Amber Beauty</span>
+            <span className="crm-brand-sub">Studio CRM</span>
+          </div>
+          <div className="crm-mobile-top-actions">
+            <a href={homeHref} className="crm-icon-pill" aria-label="Back to website">
+              <Icon name="arrow-left" />
+            </a>
+            <button
+              type="button"
+              className="crm-icon-pill crm-icon-pill--gold"
+              onClick={onLock}
+              aria-label="Lock studio"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <nav className="crm-nav" aria-label="CRM sections">
@@ -422,7 +445,8 @@ function CrmWorkspace({
               onClick={() => setTab(item.id)}
             >
               <Icon name={item.icon} />
-              <span>{item.label}</span>
+              <span className="crm-nav-label-desktop">{item.label}</span>
+              <span className="crm-nav-label-mobile">{item.shortLabel}</span>
             </button>
           ))}
         </nav>
@@ -710,21 +734,21 @@ function CrmWorkspace({
                     const owed = Math.max(0, apt.depositCents - apt.depositPaidCents);
                     return (
                       <tr key={apt.id}>
-                        <td>
+                        <td data-label="Date">
                           <strong>{formatShortDate(apt.date)}</strong>
                           <span className="crm-cell-sub">{apt.time}</span>
                         </td>
-                        <td>
+                        <td data-label="Client">
                           <strong>{client?.name ?? 'Client'}</strong>
                           <span className="crm-cell-sub">{apt.location}</span>
                         </td>
-                        <td>
+                        <td data-label="Service">
                           {svc?.name ?? 'Service'}
                           {apt.calcomBookingId && (
                             <span className="crm-cell-sub crm-mono">{apt.calcomBookingId}</span>
                           )}
                         </td>
-                        <td>
+                        <td data-label="Status">
                           <select
                             className="crm-status-select"
                             value={apt.status}
@@ -740,7 +764,7 @@ function CrmWorkspace({
                             ))}
                           </select>
                         </td>
-                        <td>
+                        <td data-label="Deposit">
                           {owed === 0 ? (
                             <span className="crm-paid-text">
                               {formatMoney(apt.depositPaidCents)} paid
@@ -749,8 +773,8 @@ function CrmWorkspace({
                             <span className="crm-due-text">{formatMoney(owed)} due</span>
                           )}
                         </td>
-                        <td>{formatMoney(apt.priceCents)}</td>
-                        <td>
+                        <td data-label="Total">{formatMoney(apt.priceCents)}</td>
+                        <td className="crm-td-actions">
                           <div className="crm-row-actions">
                             {owed > 0 && (
                               <button
@@ -844,21 +868,21 @@ function CrmWorkspace({
                 <tbody>
                   {state.payments.map((pay) => (
                     <tr key={pay.id}>
-                      <td>{formatShortDate(pay.createdAt)}</td>
-                      <td>
+                      <td data-label="Date">{formatShortDate(pay.createdAt)}</td>
+                      <td data-label="Description">
                         <strong>{pay.description}</strong>
                         {pay.stripeSessionId && (
                           <span className="crm-cell-sub crm-mono">{pay.stripeSessionId}</span>
                         )}
                       </td>
-                      <td>{pay.method}</td>
-                      <td>
+                      <td data-label="Method">{pay.method}</td>
+                      <td data-label="Status">
                         <StatusBadge status={pay.status} />
                       </td>
-                      <td>
+                      <td data-label="Amount">
                         <strong>{formatMoney(pay.amountCents)}</strong>
                       </td>
-                      <td>
+                      <td className="crm-td-actions">
                         {pay.status === 'pending' && (
                           <button
                             type="button"
