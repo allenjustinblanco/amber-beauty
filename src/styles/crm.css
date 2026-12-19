@@ -1538,7 +1538,7 @@
 }
 
 .gate-unlocked {
-  animation: gateUnlockIn 0.45s var(--ease-out) both;
+  animation: gateUnlockIn 0.38s var(--ease-out);
 }
 
 .crm-lock-btn {
@@ -1567,11 +1567,9 @@
 @keyframes gateUnlockIn {
   from {
     opacity: 0;
-    transform: scale(0.992);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
