@@ -1273,7 +1273,7 @@
   height: 460px;
   bottom: -180px;
   left: -120px;
-  background: radial-gradient(circle, rgba(185, 138, 78, 0.45), transparent 70%);
+  background: radial-gradient(circle, rgba(201, 143, 148, 0.55), transparent 70%);
   animation: gateFloatTwo 18s ease-in-out infinite alternate;
 }
 
@@ -1607,4 +1607,12 @@
   .gate-unlocked {
     animation: none;
   }
+}
+
+.gate-logo {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: auto;
+  display: block;
 }

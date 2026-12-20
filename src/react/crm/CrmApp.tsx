@@ -41,11 +41,12 @@ const NAV_ITEMS: ReadonlyArray<{
 type Props = {
   homeHref: string;
   bookingHref: string;
+  logoSrc?: string;
 };
 
-export default function CrmApp({ homeHref, bookingHref }: Props) {
+export default function CrmApp({ homeHref, bookingHref, logoSrc }: Props) {
   return (
-    <AdminGate homeHref={homeHref}>
+    <AdminGate homeHref={homeHref} logoSrc={logoSrc}>
       {(lockStudio) => (
         <CrmWorkspace
           homeHref={homeHref}

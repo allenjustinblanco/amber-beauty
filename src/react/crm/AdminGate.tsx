@@ -66,10 +66,11 @@ export function clearAdminSession(): void {
 
 type Props = {
   homeHref: string;
+  logoSrc?: string;
   children: (lock: () => void) => React.ReactNode;
 };
 
-export default function AdminGate({ homeHref, children }: Props) {
+export default function AdminGate({ homeHref, logoSrc, children }: Props) {
   const [checked, setChecked] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [password, setPassword] = useState('');
@@ -175,7 +176,11 @@ export default function AdminGate({ homeHref, children }: Props) {
         >
           <div className="gate-monogram" aria-hidden="true">
             <span className="gate-ring" />
-            <span className="gate-initials">AB</span>
+            {logoSrc ? (
+              <img src={logoSrc} alt="" className="gate-logo" width="40" height="27" />
+            ) : (
+              <span className="gate-initials">AD</span>
+            )}
           </div>
 
           <p className="gate-eyebrow">Private Studio Access</p>

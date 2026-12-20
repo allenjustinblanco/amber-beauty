@@ -13,7 +13,21 @@ const pathname = new URL(Astro.url.pathname, 'http://localhost').pathname.replac
 <header class={`site-header${dark ? ' site-header--dark on-dark' : ''}`}>
   <div class="container header-inner">
     <a href={withBase('/')} class="wordmark">
-      Amber<span class="wordmark-sub"> Beauty</span>
+      <img
+        src={withBase('/images/logo-ad-dark.png')}
+        alt=""
+        class="wordmark-logo wordmark-logo--dark"
+        width="40"
+        height="27"
+      />
+      <img
+        src={withBase('/images/logo-ad-gold.png')}
+        alt=""
+        class="wordmark-logo wordmark-logo--gold"
+        width="40"
+        height="27"
+      />
+      <span>Amber<span class="wordmark-sub"> Beauty</span></span>
     </a>
 
     <nav class="primary-nav" aria-label="Primary">

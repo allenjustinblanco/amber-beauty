@@ -6,7 +6,16 @@ import { nav, site, withBase } from '../config/site';
   <div class="container">
     <div class="footer-grid reveal">
       <div>
-        <p class="wordmark">Amber<span class="wordmark-sub"> Beauty</span></p>
+        <p class="wordmark wordmark--footer">
+          <img
+            src={withBase('/images/logo-ad-gold.png')}
+            alt=""
+            class="wordmark-logo"
+            width="44"
+            height="30"
+          />
+          <span>Amber<span class="wordmark-sub"> Beauty</span></span>
+        </p>
         <p style="margin-top: 1rem; max-width: 34ch;">
           {/* PLACEHOLDER — replace with a real one-sentence studio description */}
           Luxury makeup artistry for bridal, editorial and special occasions.
