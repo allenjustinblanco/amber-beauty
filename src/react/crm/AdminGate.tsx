@@ -160,7 +160,7 @@ export default function AdminGate({ homeHref, logoSrc, children }: Props) {
               strokeLinejoin="round"
             />
           </svg>
-          Amber Beauty
+          Amber Denise Beauty and Artistry
         </a>
         <div className="gate-clock" aria-label="Current local time">
           <span>{dateLabel}</span>

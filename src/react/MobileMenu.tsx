@@ -156,7 +156,17 @@ export default function MobileMenu({ nav, currentPath: initialPath = '/', email 
                 style={{ color: 'var(--text-on-dark)' }}
                 onClick={() => closeMenu(false)}
               >
-                Amber<span className="wordmark-sub"> Beauty</span>
+                <img
+                  src={withBase('/images/logo-ad-gold.png')}
+                  alt=""
+                  className="wordmark-logo"
+                  width="40"
+                  height="27"
+                />
+                <span className="wordmark-text">
+                  <span className="wordmark-name">Amber Denise</span>{' '}
+                  <span className="wordmark-sub">Beauty and Artistry</span>
+                </span>
               </a>
               <button
                 type="button"

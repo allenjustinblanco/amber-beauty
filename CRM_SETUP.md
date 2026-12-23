@@ -1,4 +1,4 @@
-# Amber Beauty Studio CRM — Free-Tier Setup Guide
+# Amber Denise Beauty and Artistry Studio CRM — Free-Tier Setup Guide
 
 Your GlossGenius-style CRM lives at **`/admin/`** (or `/amber-beauty/admin/` locally/on GitHub Pages). It works immediately in **demo mode** using `localStorage`, and connects cleanly to **free-tier** Cal.com, Stripe, and Sanity CMS whenever you're ready.
 

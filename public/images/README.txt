@@ -1,4 +1,4 @@
-REQUIRED PHOTO SLOTS — Amber Beauty
+REQUIRED PHOTO SLOTS — Amber Denise Beauty and Artistry
 ========================================
 
 Place real photographs here using these exact filenames. Until a file exists,

@@ -98,10 +98,10 @@ function downloadCalendarInvite(
   const { hours, minutes } = parseSlotTime(slot);
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
   const end = new Date(start.getTime() + 90 * 60 * 1000);
-  const summary = `Amber Beauty — ${service?.name ?? 'Makeup Appointment'}`;
+  const summary = `Amber Denise Beauty and Artistry — ${service?.name ?? 'Makeup Appointment'}`;
   const description = [
     service ? `Service: ${service.name} (${service.duration}, ${service.price})` : '',
-    'Appointment request with Amber Beauty.',
+    'Appointment request with Amber Denise Beauty and Artistry.',
   ]
     .filter(Boolean)
     .join('\\n');
@@ -109,7 +109,7 @@ function downloadCalendarInvite(
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Amber Beauty//Booking//EN',
+    'PRODID:-//Amber Denise Beauty and Artistry//Booking//EN',
     'BEGIN:VEVENT',
     `DTSTART:${formatIcsLocal(start)}`,
     `DTEND:${formatIcsLocal(end)}`,
@@ -123,7 +123,7 @@ function downloadCalendarInvite(
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `amber-beauty-${service?.slug ?? 'appointment'}.ics`;
+  link.download = `amber-denise-beauty-${service?.slug ?? 'appointment'}.ics`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -319,7 +319,7 @@ export default function BookingEmbed({
         )}
         <iframe
           src={embedSrc}
-          title="Book an appointment with Amber Beauty"
+          title="Book an appointment with Amber Denise Beauty and Artistry"
           className={`booking-embed-frame${iframeLoaded ? ' is-loaded' : ''}`}
           loading="lazy"
           onLoad={() => setIframeLoaded(true)}

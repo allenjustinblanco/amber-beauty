@@ -143,7 +143,7 @@ function CrmWorkspace({
   if (!state) {
     return (
       <div className="crm-loading">
-        <span>Loading Amber Beauty Studio…</span>
+        <span>Loading Amber Denise Beauty and Artistry…</span>
       </div>
     );
   }
@@ -416,7 +416,10 @@ function CrmWorkspace({
       <aside className="crm-sidebar">
         <div className="crm-brand-row">
           <div className="crm-brand">
-            <span className="crm-brand-mark">Amber Beauty</span>
+            <span className="crm-brand-mark">
+              Amber Denise
+              <span className="crm-brand-mark-sub">Beauty and Artistry</span>
+            </span>
             <span className="crm-brand-sub">Studio CRM</span>
           </div>
           <div className="crm-mobile-top-actions">

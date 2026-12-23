@@ -2,7 +2,7 @@
 // before launch. Anything marked PLACEHOLDER is not real content.
 
 export const site = {
-  name: 'Amber Beauty',
+  name: 'Amber Denise Beauty and Artistry',
   tagline: 'Luxury makeup artistry',
   description:
     'Bridal, editorial and event makeup artistry. Timeless, modern looks tailored to every client.',
@@ -14,9 +14,9 @@ export const site = {
   depositUrl: 'https://buy.stripe.com/placeholder_deposit',
 
   // PLACEHOLDER — replace with real contact details
-  email: 'hello@amberbeauty.example',
+  email: 'hello@amberdenisebeauty.example',
   phone: '', // PLACEHOLDER — e.g. '+1 (555) 000-0000'
-  instagram: '', // PLACEHOLDER — e.g. 'https://instagram.com/amberbeauty'
+  instagram: '', // PLACEHOLDER — e.g. 'https://instagram.com/amberdenisebeauty'
   location: '', // PLACEHOLDER — city / service area
 
   // PLACEHOLDER — replace with real client count, review score and verbatim client quotes before launch
